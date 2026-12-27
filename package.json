@@ -2,13 +2,18 @@
   "name": "master_typescript",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "./dist/app.js",
   "scripts": {
-    "dev": "npx tsc -w",
-    "build": "npx tsc"
+    "start:build": "tsc -w",
+    "start:run": "nodemon  --watch dist --watch ./dist/app.js",
+    "start": "concurrently npm:start:*"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "module",
+  "dependencies": {
+    "concurrently": "^10.1.0",
+    "nodemon": "^3.1.14"
+  }
 }
